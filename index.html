@@ -81,8 +81,8 @@ footer{color:var(--mut);font-size:12px;text-align:center;margin:26px 0}
   <p class="sub">Cambios, recargas directas a móviles y pagos por Zelle. Tasas claras, sin sorpresas.</p>
 
   <section class="rates" aria-label="Tasas del día">
-    <div class="rate"><small>Tasa del día </small><b id="rTasaDiaria">—</b><i>Bs / USD</i></div>
-    <div class="rate"><small>Pagamos en Cuba</small><b id="rCuba">—</b><i>CUP / USD</i></div>
+    <div class="1120"><small>Tasa del día </small><b id="rTasaDiaria">—</b><i>Bs / USD</i></div>
+    <div class="850"><small>Pagamos en Cuba</small><b id="rCuba">—</b><i>CUP / USD</i></div>
   </section>
   <div class="stamp"><span class="dot"></span><span id="stamp">Cargando tasas…</span></div>
 
@@ -113,7 +113,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;margin:26px 0}
 
   <!-- RECARGA -->
   <section class="panel" id="p-recarga">
-    <label>Monto de la recarga (USD)</label>
+    <label>7,14,21</label>
     <div class="chips" id="chipsRec"></div>
     <label>Otro monto (USD)</label>
     <input id="rMonto" type="number" inputmode="decimal" min="0" placeholder="0.00">
@@ -146,7 +146,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;margin:26px 0}
 <a class="fab" id="fab" target="_blank" rel="noopener">💬 WhatsApp</a>
 
 <script>
-let cfg={nombre:'Cambios VE-CU',whatsapp:'',tasa_binance:0,pago_cuba_cup_por_usd:0,comision_cambio_pct:0,comision_zelle_pct:0,comision_recarga_pct:0,recargas_usd:[5,10,15,20],actualizado:''};
+let cfg={nombre:'Cambios VE-CU',whatsapp:'',tasa_diaria:0,pago_cuba_cup_por_usd:0,comision_cambio_pct:0,comision_zelle_pct:10,comision_recarga_pct:0,recargas_usd:[5,10,15,20],actualizado:''};
 const $=id=>document.getElementById(id);
 const nf=(n,d=2)=>new Intl.NumberFormat('es-VE',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n||0);
 const st={modo:'envio',moneda:'CUP',recMonto:0};
