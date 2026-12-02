@@ -1,15 +1,11 @@
 {
-  "tasa_binance": 1120,
+  "nombre": "Cambios VE-CU",
+  "whatsapp": "584120000000",
+  "tasa_diaria": 1110,
   "pago_cuba_cup_por_usd": 850,
   "comision_cambio_pct": 0,
-  "comision_recarga_pct": 0,
   "comision_zelle_pct": 10,
-  "recargas_usd": [
-    7,
-    14,
-    21
-  ],
-  "whatsapp": "04123093831",
-  "nombre": "dolarpayus",
-  "actualizado": "1 dic. 2026, 11:16 p. m."
+  "comision_recarga_pct": 0,
+  "recargas_usd": [7, 14, 21],
+  "actualizado": "02/12/2026"
 }
