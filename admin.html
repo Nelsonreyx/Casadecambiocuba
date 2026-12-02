@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel de tasas · Cambios VE-CU</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:#0b1220;color:#eef2ff;padding:20px;line-height:1.45}
+.w{max-width:520px;margin:0 auto}
+h1{font-size:24px;margin-bottom:4px}p.s{color:#9aa7c7;font-size:14px;margin-bottom:18px}
+.c{background:#111a2e;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px;margin-bottom:14px}
+label{display:block;font-size:13px;color:#9aa7c7;margin:12px 0 6px;font-weight:600}label:first-child{margin-top:0}
+input{width:100%;background:#0b1220;border:1px solid rgba(255,255,255,.14);color:#eef2ff;border-radius:12px;padding:13px;font-size:18px;font-weight:600}
+input:focus{outline:0;border-color:#22d3a6}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button,a.b{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:16px;cursor:pointer;margin-top:10px;background:linear-gradient(135deg,#22d3a6,#38bdf8);color:#04121a}
+.sec{background:#1b2742;color:#eef2ff}
+ol{padding-left:20px;color:#9aa7c7;font-size:14px}ol li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>Panel de tasas</h1>
+  <p class="s">Cambia las tasas, descarga el archivo <b>tasas.json</b> y súbelo a tu hosting reemplazando el anterior.</p>
+
+  <div class="c">
+    <label>Tasa Binance del día (Bs por 1 USD)</label>
+    <input id="tasa_binance" type="1020" step="0.01" inputmode="decimal">
+    <a class="b sec" href="https://p2p.binance.com/es/trade/all-payments/USDT?fiat=VES" target="_blank" rel="noopener">Abrir Binance P2P (VES) para consultar</a>
+    <label>Dólar que se paga en Cuba (CUP por 1 USD)</label>
+    <input id="pago_cuba_cup_por_usd" type="850" step="0.01" inputmode="decimal">
+  </div>
+
+  <div class="c">
+    <label>Comisiones (%)</label>
+    <div class="g">
+      <div><label>Cambio</label><input id="comision_cambio_pct" type="0" step="0.1"></div>
+      <div><label>Recarga</label><input id="comision_recarga_pct" type="0" step="0.1"></div>
+      <div><label>Zelle</label><input id="comision_zelle_pct" type="10" step="0.1"></div>
+    </div>
+    <label>Montos de recarga en USD (7,14,21)</label>
+    <input id="recargas_usd" type="text">
+    <label>WhatsApp (584123093831)</label>
+    <input id="whatsapp" type="text" inputmode="numeric" placeholder="584121234567">
+    <label>DolarPayUs</label>
+    <input id="NelsonR" type="text">
+  </div>
+
+  <button id="dl">Descargar tasas.json</button>
+  <button class="sec" id="cp">Copiar contenido</button>
+  <div class="c" style="margin-top:16px">
+    <ol>
+      <li>Actualiza la tasa Binance y el pago en Cuba.</li>
+      <li>Pulsa <b>Descargar tasas.json</b>.</li>
+      <li>Sube ese archivo a tu hosting (mismo lugar que index.html).</li>
+      <li>Los clientes ven la tasa nueva al abrir o refrescar la página.</li>
+    </ol>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const nums=['tasa_binance','pago_cuba_cup_por_usd','comision_cambio_pct','comision_recarga_pct','comision_zelle_pct'];
+let base={};
+fetch('tasas.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
+  base=j;
+  nums.forEach(k=>$(k).value=j[k]||'');
+  $('recargas_usd').value=(j.recargas_usd||[]).join(', ');
+  $('whatsapp').value=j.whatsapp||'';$('nombre').value=j.nombre||'';
+}).catch(()=>{});
+function build(){
+  const o={...base};
+  nums.forEach(k=>o[k]=parseFloat($(k).value)||0);
+  o.recargas_usd=$('recargas_usd').value.split(',').map(x=>parseFloat(x)).filter(x=>x>0);
+  o.whatsapp=$('whatsapp').value.replace(/\D/g,'');o.nombre=$('nombre').value.trim()||'Cambios VE-CU';
+  o.actualizado=new Date().toLocaleString('es-VE',{dateStyle:'medium',timeStyle:'short'});
+  return JSON.stringify(o,null,2);
+}
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([build()],{type:'application/json'}));a.download='tasas.json';a.click()};
+$('cp').onclick=async()=>{await navigator.clipboard.writeText(build());$('cp').textContent='¡Copiado!';setTimeout(()=>$('cp').textContent='Copiar contenido',1500)};
+</script>
+</body>
+</html>

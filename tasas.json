@@ -1,0 +1,15 @@
+{
+  "tasa_binance": 1100,
+  "pago_cuba_cup_por_usd": 850,
+  "comision_cambio_pct": 0,
+  "comision_recarga_pct": 0,
+  "comision_zelle_pct": 10,
+  "recargas_usd": [
+    7,
+    14,
+    21
+  ],
+  "whatsapp": "04123093831",
+  "nombre": "dolarpayus",
+  "actualizado": "1 dic. 2026, 11:16 p. m."
+}
