@@ -165,7 +165,7 @@ function wa(text){
   const n=String(cfg.whatsapp||'').replace(/\D/g,'');
   return 'https://wa.me/'+n+'?text='+encodeURIComponent(text);
 }
-function ready(){return cfg.tasa_binance>0&&cfg.pago_cuba_cup_por_usd>0}
+function ready(){return cfg.tasa_Diaria>0&&cfg.pago_cuba_cup_por_usd>0}
 function render(){
   $('nombre').textContent=cfg.nombre;
   $('rBinance').textContent=cfg.tasa_binance>0?nf(cfg.tasa_binance):'—';
