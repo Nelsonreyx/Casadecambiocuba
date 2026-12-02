@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cambios VE-CU · Envíos de Venezuela a Cuba</title>
+<meta name="description" content="Cambios de Venezuela a Cuba, recargas directas a móviles en Cuba y pagos por Zelle. Tasa del día actualizada.">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{
+  --bg:#0b1220;--bg2:#111a2e;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);
+  --txt:#eef2ff;--mut:#9aa7c7;--acc:#22d3a6;--acc2:#38bdf8;--warm:#fbbf24;--err:#f87171;
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:
+  radial-gradient(900px 500px at 85% -10%,rgba(56,189,248,.18),transparent 60%),
+  radial-gradient(700px 500px at -10% 10%,rgba(34,211,166,.16),transparent 60%),var(--bg);
+  color:var(--txt);min-height:100vh;padding-bottom:96px;line-height:1.45}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0 8px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.3px}
+.brand img{width:36px;height:36px;border-radius:10px}
+.install{display:none;border:1px solid var(--line);background:var(--card);color:var(--txt);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer}
+h1{font-size:clamp(28px,7vw,38px);line-height:1.1;letter-spacing:-1px;margin:18px 0 8px}
+h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:15px}
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 6px}
+.rate{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;backdrop-filter:blur(10px)}
+.rate small{color:var(--mut);font-size:12px;display:block;margin-bottom:4px}
+.rate b{font-size:22px;letter-spacing:-.5px}
+.rate i{font-style:normal;color:var(--mut);font-size:12px;margin-left:4px}
+.stamp{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px;margin:8px 2px 18px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(34,211,166,.2)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:5px}
+.tab{border:0;background:transparent;color:var(--mut);padding:11px 6px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tab .ic{font-size:18px}
+.tab[aria-selected=true]{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04121a}
+.panel{display:none;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;backdrop-filter:blur(10px)}
+.panel.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px;font-weight:600}
+label:first-child{margin-top:0}
+input,select{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:14px 16px;font-size:18px;font-weight:600;outline:none}
+input:focus,select:focus{border-color:var(--acc)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.seg button{background:var(--bg2);border:1px solid var(--line);color:var(--mut);padding:10px;border-radius:12px;font-weight:700;font-size:13px;cursor:pointer}
+.seg button.on{border-color:var(--acc);color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--bg2);border:1px solid var(--line);color:var(--txt);padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer;font-size:15px}
+.chips button.on{background:var(--acc);color:#04121a;border-color:var(--acc)}
+.res{margin-top:18px;background:linear-gradient(160deg,rgba(34,211,166,.14),rgba(56,189,248,.1));border:1px solid rgba(34,211,166,.35);border-radius:18px;padding:16px}
+.res .big{font-size:30px;font-weight:800;letter-spacing:-1px}
+.res .big small{font-size:14px;font-weight:700;color:var(--mut)}
+.row{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-top:8px}
+.row b{color:var(--txt)}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;border:0;background:#25d366;color:#04210f;font-weight:800;font-size:16px;padding:16px;border-radius:16px;cursor:pointer;text-decoration:none}
+.cta[disabled],.cta.off{opacity:.45;pointer-events:none}
+.warn{color:var(--warm);font-size:13px;margin-top:12px}
+.how{display:grid;gap:12px;margin:30px 0 10px}
+.how h2{font-size:18px}
+.step{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.step span{background:var(--acc);color:#04121a;font-weight:800;border-radius:50%;width:26px;height:26px;flex:none;display:grid;place-items:center;font-size:13px}
+.step p{font-size:14px;color:var(--mut)}.step b{color:var(--txt)}
+footer{color:var(--mut);font-size:12px;text-align:center;margin:26px 0}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));background:#25d366;color:#04210f;font-weight:800;padding:14px 18px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.4);display:flex;gap:8px;align-items:center;z-index:5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="icon.svg" alt=""><span id="nombre">Cambios VE-CU</span></div>
+    <button class="install" id="btnInstall">Instalar app</button>
+  </header>
+
+  <h1>Envía de Venezuela a <span>Cuba</span> en minutos</h1>
+  <p class="sub">Cambios, recargas directas a móviles y pagos por Zelle. Tasas claras, sin sorpresas.</p>
+
+  <section class="rates" aria-label="Tasas del día">
+    <div class="rate"><small>Tasa del dólar</small><b id="rTasaDiaria">—</b><i>Bs / USD</i></div>
+    <div class="rate"><small>Tasa en Cuba</small><b id="rCuba">—</b><i>CUP / USD</i></div>
+  </section>
+  <div class="stamp"><span class="dot"></span><span id="stamp">Cargando tasas…</span></div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-t="cambio"><span class="ic">💸</span>Cambio</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="recarga"><span class="ic">📱</span>Recargas</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="zelle"><span class="ic">🏦</span>Zelle</button>
+  </nav>
+
+  <!-- CAMBIO -->
+  <section class="panel on" id="p-cambio">
+    <div class="seg" id="segModo">
+      <button class="on" data-m="envio">Yo envío (Bs)</button>
+      <button data-m="recibe">Quiero que reciban</button>
+    </div>
+    <label id="lblMonto">Monto a enviar en bolívares (Bs)</label>
+    <input id="cMonto" type="number" inputmode="decimal" min="0" placeholder="0.00">
+    <label>Reciben en Cuba</label>
+    <div class="seg" id="segMoneda" style="margin-bottom:0">
+      <button class="on" data-c="CUP">Pesos (CUP)</button>
+      <button data-c="USD">Dólares (USD)</button>
+    </div>
+    <label>Nombre de quien recibe (opcional)</label>
+    <input id="cNombre" type="text" placeholder="Nombre y apellido" style="font-size:16px">
+    <div class="res" id="cRes"></div>
+    <a class="cta" id="cWa" target="_blank" rel="noopener">Solicitar por WhatsApp</a>
+  </section>
+
+  <!-- RECARGA -->
+  <section class="panel" id="p-recarga">
+    <label>Montos disponibles de recarga</label>
+    <div class="chips" id="chipsRec"></div>
+    <label>Otro monto (USD)</label>
+    <input id="rMonto" type="number" inputmode="decimal" min="0" placeholder="0.00">
+    <label>Número de móvil en Cuba</label>
+    <input id="rTel" type="tel" inputmode="numeric" placeholder="5XXXXXXX" maxlength="12" style="font-size:18px">
+    <div class="res" id="rRes"></div>
+    <a class="cta" id="rWa" target="_blank" rel="noopener">Pedir recarga por WhatsApp</a>
+  </section>
+
+  <!-- ZELLE -->
+  <section class="panel" id="p-zelle">
+    <label>Monto a pagar por Zelle (USD)</label>
+    <input id="zMonto" type="number" inputmode="decimal" min="0" placeholder="0.00">
+    <label>Correo o teléfono Zelle del destinatario</label>
+    <input id="zDest" type="text" placeholder="correo@ejemplo.com" style="font-size:16px">
+    <label>Nombre del destinatario (opcional)</label>
+    <input id="zNombre" type="text" placeholder="Nombre" style="font-size:16px">
+    <div class="res" id="zRes"></div>
+    <a class="cta" id="zWa" target="_blank" rel="noopener">Solicitar pago por WhatsApp</a>
+  </section>
+
+  <section class="how">
+    <h2>¿Cómo funciona?</h2>
+    <div class="step"><span>1</span><p><b>Calcula</b> cuánto envías o cuánto reciben usando la tasa del día.</p></div>
+    <div class="step"><span>2</span><p><b>Escríbenos por WhatsApp</b> con el botón verde: ya va el resumen listo.</p></div>
+    <div class="step"><span>3</span><p><b>Pagas en bolívares</b> y tu familia recibe en Cuba.</p></div>
+  </section>
+  <footer>Las tasas pueden cambiar durante el día. El monto final se confirma por WhatsApp antes de pagar.</footer>
+</div>
+<a class="fab" id="fab" target="_blank" rel="noopener">💬 WhatsApp</a>
+
+<script>
+let cfg={
+  nombre:'Cambios VE-CU',
+  whatsapp:'', // Pon aquí tu número con código de país, ej: '584120000000'
+  tasa_diaria:1110,
+  pago_cuba_cup_por_usd:850,
+  comision_cambio_pct:0,
+  comision_zelle_pct:10,
+  comision_recarga_pct:0,
+  recargas_usd:[7,14,21],
+  actualizado:'Hoy'
+};
+const $=id=>document.getElementById(id);
+const nf=(n,d=2)=>new Intl.NumberFormat('es-VE',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n||0);
+const st={modo:'envio',moneda:'CUP',recMonto:7};
+
+async function load(){
+  try{
+    const r=await fetch('tasas.json?'+Date.now(),{cache:'no-store'});
+    if(r.ok){
+      cfg={...cfg,...await r.json()};
+      localStorage.setItem('cfg',JSON.stringify(cfg));
+    }
+  }catch(e){
+    try{cfg={...cfg,...JSON.parse(localStorage.getItem('cfg')||'{}')}}catch(_){}
+  }
+  render();
+}
+function wa(text){
+  const n=String(cfg.whatsapp||'').replace(/\D/g,'');
+  return 'https://wa.me/'+n+'?text='+encodeURIComponent(text);
+}
+function ready(){return cfg.tasa_diaria>0&&cfg.pago_cuba_cup_por_usd>0}
+function render(){
+  $('nombre').textContent=cfg.nombre;
+  $('rTasaDiaria').textContent=cfg.tasa_diaria>0?nf(cfg.tasa_diaria):'—';
+  $('rCuba').textContent=cfg.pago_cuba_cup_por_usd>0?nf(cfg.pago_cuba_cup_por_usd):'—';
+  $('stamp').textContent=ready()?('Tasa actualizada'+(cfg.actualizado?': '+cfg.actualizado:'')):'Tasa por confirmar. Consúltanos por WhatsApp.';
+  $('fab').href=wa('Hola, quiero información sobre cambios a Cuba.');
+  const ch=$('chipsRec');ch.innerHTML='';
+  (cfg.recargas_usd||[]).forEach(v=>{
+    const b=document.createElement('button');
+    b.textContent='$'+v;
+    b.dataset.v=v;
+    b.onclick=()=>{st.recMonto=v;$('rMonto').value='';calc()};
+    ch.appendChild(b);
+  });
+  calc();
+}
+function setCta(el,ok,text){el.classList.toggle('off',!ok);el.href=ok?wa(text):'#'}
+function box(big,rows,warn){
+  return '<div class="big">'+big+'</div>'+rows.map(r=>'<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('')+(warn?'<div class="warn">'+warn+'</div>':'');
+}
+function calc(){
+  const T=cfg.tasa_diaria,P=cfg.pago_cuba_cup_por_usd,ok=ready();
+  // CAMBIO
+  const cm=parseFloat($('cMonto').value)||0,c=(cfg.comision_cambio_pct||0)/100;
+  let bs=0,usd=0,cup=0;
+  if(ok){
+    if(st.modo==='envio'){bs=cm;usd=bs/T*(1-c);cup=usd*P}
+    else{usd=st.moneda==='USD'?cm:cm/P;cup=usd*P;bs=usd/(1-c)*T}
+  }
+  const recibe=st.moneda==='CUP'?nf(cup)+' <small>CUP</small>':nf(usd)+' <small>USD</small>';
+  $('cRes').innerHTML=ok?box(st.modo==='envio'?'Reciben: '+recibe:'Envías: '+nf(bs)+' <small>Bs</small>',
+    [['Envías',nf(bs)+' Bs'],['Equivale a',nf(usd)+' USD'],['Reciben en CUP',nf(cup)+' CUP'],['Tasa del dólar',nf(T)+' Bs/USD']]):
+    box('—',[],'Tasa no disponible por ahora. Escríbenos por WhatsApp.');
+  $('lblMonto').textContent=st.modo==='envio'?'Monto a enviar en bolívares (Bs)':'Monto que deben recibir ('+st.moneda+')';
+  const nom=$('cNombre').value.trim();
+  setCta($('cWa'),ok&&cm>0,'Hola, quiero hacer un cambio a Cuba.\nEnvío: '+nf(bs)+' Bs\nReciben: '+(st.moneda==='CUP'?nf(cup)+' CUP':nf(usd)+' USD')+'\nTasa del dólar: '+nf(T)+(nom?'\nBeneficiario: '+nom:''));
+  // RECARGA
+  const rm=parseFloat($('rMonto').value)||st.recMonto,rc=(cfg.comision_recarga_pct||0)/100;
+  document.querySelectorAll('#chipsRec button').forEach(b=>b.classList.toggle('on',!$('rMonto').value&&+b.dataset.v===st.recMonto));
+  const rtot=rm*(1+rc),rbs=ok?rtot*T:0,tel=$('rTel').value.replace(/\D/g,'');
+  $('rRes').innerHTML=ok?box('Pagas: '+nf(rbs)+' <small>Bs</small>',[['Recarga',nf(rm)+' USD'],['Total con servicio',nf(rtot)+' USD'],['Tasa del dólar',nf(T)+' Bs/USD']]):box('—',[],'Tasa no disponible por ahora.');
+  setCta($('rWa'),ok&&rm>0&&tel.length>=8,'Hola, quiero una recarga a Cuba.\nMóvil: +53 '+tel+'\nRecarga: '+nf(rm)+' USD\nTotal: '+nf(rbs)+' Bs');
+  // ZELLE
+  const zm=parseFloat($('zMonto').value)||0,zc=(cfg.comision_zelle_pct||0)/100,ztot=zm*(1+zc),zbs=ok?ztot*T:0;
+  $('zRes').innerHTML=ok?box('Pagas: '+nf(zbs)+' <small>Bs</small>',[['Pago Zelle',nf(zm)+' USD'],['Total con servicio',nf(ztot)+' USD'],['Tasa del dólar',nf(T)+' Bs/USD']]):box('—',[],'Tasa no disponible por ahora.');
+  const zd=$('zDest').value.trim(),zn=$('zNombre').value.trim();
+  setCta($('zWa'),ok&&zm>0&&zd,'Hola, quiero un pago por Zelle.\nMonto: '+nf(zm)+' USD\nDestino: '+zd+(zn?'\nNombre: '+zn:'')+'\nTotal: '+nf(zbs)+' Bs');
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t.dataset.t));
+});
+$('segModo').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.modo=b.dataset.m;
+  [...$('segModo').children].forEach(x=>x.classList.toggle('on',x===b));$('cMonto').value='';calc()};
+$('segMoneda').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.moneda=b.dataset.c;
+  [...$('segMoneda').children].forEach(x=>x.classList.toggle('on',x===b));calc()};
+['cMonto','cNombre','rMonto','rTel','zMonto','zDest','zNombre'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='rMonto')st.recMonto=0;calc()}));
+
+let dp;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('btnInstall').style.display='block'});
+$('btnInstall').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('btnInstall').style.display='none'};
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+load();setInterval(load,5*60*1000);
+</script>
+</body>
+</html>
